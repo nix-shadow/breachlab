@@ -1,6 +1,6 @@
 # Design Overhaul Plan — De-slop the UI (BreachLab)
 
-Status: **DRAFT — palette choice pending user approval** (AGENTS.md Rule 1)
+Status: **APPROVED (Range Ink) 2026-12-20 — IMPLEMENTED, browser-verified, pushed**
 Method: `redesign-existing-projects` audit checklist applied to the actual code.
 
 ## 1. Audit findings (mapped to real code)
