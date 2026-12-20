@@ -63,12 +63,12 @@ function SceneBody({ scene, step, playing = true }: { scene: SceneKind; step: Pa
         <div className="space-y-2">
           <div className="rounded-lg border border-slate-700 bg-slate-900 overflow-hidden">
             <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-800 text-[10px] text-slate-300">
-              <Mail className="h-3 w-3 text-cyan-300" /> Inbox (1 new) — sender display name looks official…
+              <Mail className="h-3 w-3 text-accent" /> Inbox (1 new) — sender display name looks official…
             </div>
             <div className="p-3 space-y-1.5">
               <p className="text-xs font-semibold text-slate-100">{step.title.replace(/^\d+\.\s*/, "")}</p>
               <p className="text-[11px] text-slate-400 leading-relaxed">{step.narration}</p>
-              <span className="inline-flex items-center gap-1 mt-1 px-2.5 py-1 rounded bg-cyan-600 text-white text-[11px] font-semibold">
+              <span className="inline-flex items-center gap-1 mt-1 px-2.5 py-1 rounded bg-accent text-accent-ink text-[11px] font-semibold">
                 <MousePointerClick className="h-3 w-3" /> Action button in email
               </span>
             </div>
@@ -106,11 +106,11 @@ function SceneBody({ scene, step, playing = true }: { scene: SceneKind; step: Pa
             style={{ animationPlayState: playing ? "running" : "paused" }}
           >
             <div className="rounded-[16px] bg-slate-900 p-3 space-y-2 text-center">
-              <Smartphone className="h-5 w-5 mx-auto text-cyan-300" />
+              <Smartphone className="h-5 w-5 mx-auto text-accent" />
               <p className="text-[11px] font-semibold text-slate-100">Approve sign-in?</p>
               <p className="text-[10px] text-slate-400 leading-snug">Unknown location • this push was NOT requested by you</p>
               <div className="grid grid-cols-2 gap-1.5 pt-1">
-                <span className="rounded bg-emerald-600 text-white text-[11px] font-semibold py-1.5">Approve</span>
+                <span className="rounded bg-accent text-accent-ink text-[11px] font-semibold py-1.5">Approve</span>
                 <span className="rounded bg-rose-600 text-white text-[11px] font-semibold py-1.5">Deny</span>
               </div>
             </div>
@@ -139,7 +139,7 @@ function SceneBody({ scene, step, playing = true }: { scene: SceneKind; step: Pa
         <div className="space-y-2">
           <div className="rounded-lg border border-slate-700 bg-slate-900 p-3.5 space-y-2">
             <p className="text-xs font-semibold text-slate-100 flex items-center gap-1.5">
-              <KeyRound className="h-3.5 w-3.5 text-violet-300" /> Permissions requested — real Microsoft screen
+              <KeyRound className="h-3.5 w-3.5 text-slate-200" /> Permissions requested — real Microsoft screen
             </p>
             <ul className="text-[11px] text-slate-300 space-y-1 list-disc list-inside">
               <li>Read, send &amp; delete your mail</li>
@@ -159,7 +159,7 @@ function SceneBody({ scene, step, playing = true }: { scene: SceneKind; step: Pa
         <div className="space-y-2">
           <div className="rounded-lg border border-slate-700 bg-slate-900 p-3 space-y-2">
             <div className="flex items-center gap-2 text-[10px] text-slate-400">
-              <MessageSquare className="h-3 w-3 text-cyan-300" /> Direct message — stranger account • External badge
+              <MessageSquare className="h-3 w-3 text-accent" /> Direct message — stranger account • External badge
             </div>
             <div className="rounded-xl rounded-bl-sm bg-slate-800 p-2.5 text-[11.5px] text-slate-200 max-w-[85%]">
               {step.artifactBody.split("\n").slice(-1)[0]?.replace(/^MESSAGE:\s*/, "") || step.narration}
@@ -172,7 +172,7 @@ function SceneBody({ scene, step, playing = true }: { scene: SceneKind; step: Pa
       return (
         <div className="space-y-2">
           <div className="rounded-lg border border-slate-700 bg-slate-900 p-4 text-center space-y-2">
-            <Wifi className="h-6 w-6 mx-auto text-cyan-300" />
+            <Wifi className="h-6 w-6 mx-auto text-accent" />
             <p className="text-xs font-semibold text-slate-100">Sign in to unlock Free Wi-Fi</p>
             <p className="text-[11px] text-slate-400">Enter your work email &amp; password to continue browsing.</p>
             <div className="flex justify-center gap-1.5">
@@ -235,7 +235,7 @@ function SceneBody({ scene, step, playing = true }: { scene: SceneKind; step: Pa
     case "network":
       return (
         <div className="space-y-2">
-          <div className="rounded-lg border border-slate-700 bg-black p-3 font-mono text-[10.5px] text-cyan-200 space-y-1">
+          <div className="rounded-lg border border-slate-700 bg-black p-3 font-mono text-[10.5px] text-accent space-y-1">
             <p className="text-slate-400"># live packet view — this phase on the wire</p>
             <p>{step.packetLabel} • {step.protocol}</p>
             <p className="text-slate-300">{step.artifactTitle}</p>
@@ -276,7 +276,7 @@ export function VictimScene({
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-900/80 overflow-hidden flex flex-col h-full">
       <div className="flex flex-wrap items-center gap-2 px-3.5 py-2 border-b border-slate-800 bg-slate-950/70">
-        <Icon className="h-3.5 w-3.5 text-cyan-300" />
+        <Icon className="h-3.5 w-3.5 text-accent" />
         <span className="text-[10px] font-mono font-bold tracking-wider text-slate-200">
           {SCENE_LABEL[meta.scene]}
         </span>

@@ -67,7 +67,7 @@ export function PayloadInspector({
       aria-pressed={tab === id}
       onClick={() => setTab(id)}
       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer ${
-        tab === id ? "bg-cyan-600 text-white" : "bg-slate-800 text-slate-300 hover:text-white"
+        tab === id ? "bg-accent text-accent-ink" : "bg-slate-800 text-slate-300 hover:text-white"
       }`}
     >
       <Icon className="h-3.5 w-3.5" /> {label}
@@ -151,7 +151,7 @@ export function PayloadInspector({
             <>
               <section className="space-y-2">
                 <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                  <MousePointerClick className="h-3.5 w-3.5 text-cyan-300" /> Delivery envelope
+                  <MousePointerClick className="h-3.5 w-3.5 text-accent" /> Delivery envelope
                 </h3>
                 <dl className="rounded-lg border border-slate-800 bg-slate-900/70 divide-y divide-slate-800/70">
                   {spec.envelope.map((row, i) => (
@@ -180,7 +180,7 @@ export function PayloadInspector({
 
               <section className="space-y-2">
                 <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                  <Link2 className="h-3.5 w-3.5 text-cyan-300" /> Embedded contents, decoded
+                  <Link2 className="h-3.5 w-3.5 text-accent" /> Embedded contents, decoded
                 </h3>
                 {spec.embeds.length === 0 && (
                   <p className="text-[11px] text-slate-500 rounded-lg border border-slate-800 p-3">
@@ -238,9 +238,9 @@ export function PayloadInspector({
             </section>
           )}
 
-          <div className="rounded-lg border border-cyan-500/30 bg-cyan-950/20 p-3">
-            <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-cyan-300 mb-1">Ground truth</p>
-            <p className="text-[12px] text-cyan-100/90 leading-relaxed">{spec.truthNote}</p>
+          <div className="rounded-lg border border-accent/30 bg-accent-soft p-3">
+            <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-accent mb-1">Ground truth</p>
+            <p className="text-[12px] text-slate-200/90 leading-relaxed">{spec.truthNote}</p>
           </div>
         </div>
       </aside>

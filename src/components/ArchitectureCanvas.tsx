@@ -36,10 +36,10 @@ import {
 
 function renderIcon(kind: ComponentKind, shieldActive: boolean, cls = "w-6 h-6") {
   switch (kind) {
-    case "laptop": return <Laptop className={`${cls} text-cyan-300`} />;
-    case "phone": return <Smartphone className={`${cls} text-cyan-300`} />;
-    case "browser": return <AppWindow className={`${cls} text-sky-300`} />;
-    case "mail": return <Mail className={`${cls} text-amber-300`} />;
+    case "laptop": return <Laptop className={`${cls} text-slate-200`} />;
+    case "phone": return <Smartphone className={`${cls} text-slate-200`} />;
+    case "browser": return <AppWindow className={`${cls} text-slate-200`} />;
+    case "mail": return <Mail className={`${cls} text-slate-200`} />;
     case "dns": return <BookOpen className={`${cls} text-slate-300`} />;
     case "shield":
       return shieldActive ? (
@@ -48,16 +48,16 @@ function renderIcon(kind: ComponentKind, shieldActive: boolean, cls = "w-6 h-6")
         <ShieldOff className={`${cls} text-slate-500`} />
       );
     case "server": return <Server className={`${cls} text-slate-200`} />;
-    case "database": return <Database className={`${cls} text-violet-300`} />;
-    case "idp": return <KeyRound className={`${cls} text-violet-300`} />;
-    case "cloud": return <Cloud className={`${cls} text-sky-300`} />;
-    case "globe": return <Globe className={`${cls} text-amber-300`} />;
+    case "database": return <Database className={`${cls} text-accent`} />;
+    case "idp": return <KeyRound className={`${cls} text-slate-200`} />;
+    case "cloud": return <Cloud className={`${cls} text-slate-200`} />;
+    case "globe": return <Globe className={`${cls} text-slate-200`} />;
     case "skull": return <Skull className={`${cls} text-rose-400`} />;
-    case "wifi": return <Wifi className={`${cls} text-amber-300`} />;
-    case "usb": return <Usb className={`${cls} text-amber-300`} />;
+    case "wifi": return <Wifi className={`${cls} text-slate-200`} />;
+    case "usb": return <Usb className={`${cls} text-slate-200`} />;
     case "router": return <Router className={`${cls} text-slate-300`} />;
-    case "game": return <Gamepad2 className={`${cls} text-emerald-300`} />;
-    case "file": return <FolderOpen className={`${cls} text-amber-200`} />;
+    case "game": return <Gamepad2 className={`${cls} text-slate-200`} />;
+    case "file": return <FolderOpen className={`${cls} text-slate-200`} />;
     case "terminal": return <Terminal className={`${cls} text-rose-300`} />;
     default: return <Server className={`${cls} text-slate-300`} />;
   }
@@ -66,10 +66,10 @@ function renderIcon(kind: ComponentKind, shieldActive: boolean, cls = "w-6 h-6")
 const ZONES: { id: string; label: string; x: number; w: number; cls: string }[] = [
   { id: "attacker", label: "ATTACKER INFRASTRUCTURE", x: 15, w: 270, cls: "#881337" },
   { id: "network", label: "NETWORK / INTERNET", x: 300, w: 235, cls: "#78350f" },
-  { id: "server", label: "USER DEVICE + ENTERPRISE SERVERS", x: 550, w: 435, cls: "#164e63" },
+  { id: "server", label: "USER DEVICE + ENTERPRISE SERVERS", x: 550, w: 435, cls: "#37373c" },
 ];
 
-const PACKET_COLOR = { attacker: "#f43f5e", request: "#06b6d4", response: "#10b981" } as const;
+const PACKET_COLOR = { attacker: "#f43f5e", request: "#e8824e", response: "#10b981" } as const;
 
 export function ArchitectureCanvas({
   topo,
@@ -328,7 +328,7 @@ export function ArchitectureCanvas({
                 ? "#f43f5e"
                 : c.zone === "network"
                   ? "#f59e0b"
-                  : "#06b6d4";
+                  : "#c4c2ba";
           const dimmed = playing && active != null && c.id !== active.fromId && c.id !== active.toId && !isSelected;
           return (
             <g

@@ -144,14 +144,14 @@ export default function AnalyticsPage() {
           </span>
           <Link
             href="/join"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-xs font-semibold text-white"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-strong text-xs font-semibold text-white"
           >
             <Wifi className="h-3.5 w-3.5" />
             LAN Join
           </Link>
           <Link
             href="/certificate"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-strong text-xs font-semibold text-white"
           >
             <Award className="h-3.5 w-3.5" />
             Certificate

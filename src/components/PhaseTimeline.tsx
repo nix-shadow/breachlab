@@ -38,7 +38,7 @@ export function PhaseTimeline({
                   isBlocked
                     ? "border-emerald-500/70 bg-emerald-950/40 text-emerald-200"
                     : isCurrent
-                      ? "border-cyan-400 bg-cyan-600/25 text-cyan-100"
+                      ? "border-accent bg-cyan-600/25 text-slate-200"
                       : isDone
                         ? "border-slate-600 bg-slate-800 text-slate-200"
                         : "border-slate-800 bg-slate-950/70 text-slate-400 hover:text-slate-200"
@@ -65,7 +65,7 @@ export function PhaseTimeline({
         })}
       </div>
       <p className="text-[11px] text-slate-500 pt-1">
-        <span className="text-cyan-300 font-medium">{meta[currentIndex]?.dwellLabel}</span>
+        <span className="text-accent font-medium">{meta[currentIndex]?.dwellLabel}</span>
         {" • "}
         {meta[currentIndex]?.detectionOpportunity}
       </p>

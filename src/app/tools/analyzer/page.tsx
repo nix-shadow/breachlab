@@ -57,7 +57,7 @@ export default function IndicatorAnalyzerPage() {
     <div className="max-w-4xl mx-auto space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-50 flex items-center gap-2">
-          <SearchCheck className="h-6 w-6 text-cyan-400" />
+          <SearchCheck className="h-6 w-6 text-accent" />
           Indicator &amp; Header Analyzer
         </h1>
         <p className="text-sm text-slate-400">
@@ -95,7 +95,7 @@ export default function IndicatorAnalyzerPage() {
           type="button"
           disabled={loading}
           onClick={() => void runAnalysis(input)}
-          className="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-xs font-semibold text-white cursor-pointer disabled:opacity-50"
+          className="px-4 py-2 rounded-lg bg-accent hover:bg-accent-strong text-xs font-semibold text-white cursor-pointer disabled:opacity-50"
         >
           {loading ? "Analyzing..." : "Analyze Indicators"}
         </button>

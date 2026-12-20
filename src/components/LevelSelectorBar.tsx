@@ -32,7 +32,7 @@ export function LevelSelectorBar() {
             onClick={() => setSelectedLevel(opt.id)}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
               active
-                ? "bg-emerald-600 text-white"
+                ? "bg-accent text-accent-ink"
                 : "bg-slate-950/60 text-slate-300 border border-slate-800 hover:border-slate-600"
             }`}
           >

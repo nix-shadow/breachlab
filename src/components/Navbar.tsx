@@ -5,19 +5,14 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   ShieldAlert,
-  MailWarning,
-  BookOpen,
-  BarChart3,
   Wrench,
   LogIn,
   LogOut,
-  UserCheck,
   X,
   Send,
   SearchCheck,
   Settings,
   Menu,
-  Swords,
   Wifi,
   ChevronDown,
   Award,
@@ -119,11 +114,11 @@ export function Navbar() {
   }
 
   const primaryNavItems = [
-    { href: "/", label: "Overview", icon: ShieldAlert },
-    { href: "/lab", label: "Attack Lab", icon: Swords },
-    { href: "/simulator", label: "Simulator", icon: MailWarning },
-    { href: "/training", label: "Training", icon: BookOpen },
-    { href: "/analytics", label: "Analytics", icon: BarChart3 },
+    { href: "/", label: "Overview" },
+    { href: "/lab", label: "Attack Lab" },
+    { href: "/simulator", label: "Simulator" },
+    { href: "/training", label: "Training" },
+    { href: "/analytics", label: "Analytics" },
   ];
 
   const toolsNavItems = [
@@ -136,69 +131,67 @@ export function Navbar() {
   ];
 
   const navItems = [...primaryNavItems, ...toolsNavItems];
-  const isToolsActive = toolsNavItems.some((item) =>
-    pathname.startsWith(item.href)
-  );
+  const isToolsActive = toolsNavItems.some((item) => pathname.startsWith(item.href));
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-slate-800 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-6">
-            <Link
-              href="/"
-              className="flex items-center gap-2 font-semibold tracking-tight text-slate-100"
-            >
-              <span className="h-8 w-8 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+          <div className="flex items-center gap-7">
+            <Link href="/" className="flex items-center gap-2.5 group">
+              <span className="h-8 w-8 rounded-lg bg-accent/10 border border-accent/40 flex items-center justify-center text-accent transition-colors group-hover:bg-accent/20">
                 <ShieldAlert className="h-4 w-4" />
               </span>
-              <span>BreachLab</span>
+              <span className="flex flex-col leading-none">
+                <span className="text-[15px] font-bold tracking-tight text-slate-50">
+                  BreachLab
+                </span>
+                <span className="text-[9px] font-mono tracking-[0.14em] text-slate-500 uppercase">
+                  attack awareness range
+                </span>
+              </span>
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-1">
+            <nav className="hidden lg:flex items-center gap-1 h-16" aria-label="Primary">
               {primaryNavItems.map((item) => {
-                const Icon = item.icon;
-                const active =
-                  item.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(item.href);
+                const active = isActive(item.href);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors ${
+                    aria-current={active ? "page" : undefined}
+                    className={`relative flex items-center h-16 px-3 text-[13px] font-medium whitespace-nowrap transition-colors border-b-2 ${
                       active
-                        ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
-                        : "text-slate-400 hover:text-slate-100 hover:bg-slate-900"
+                        ? "text-slate-50 border-accent"
+                        : "text-slate-400 border-transparent hover:text-slate-100"
                     }`}
                   >
-                    <Icon className="h-3.5 w-3.5" />
                     {item.label}
                   </Link>
                 );
               })}
 
-              <div className="relative">
+              <div className="relative h-16 flex items-center">
                 <button
                   type="button"
                   onClick={() => setToolsOpen((v) => !v)}
-                  className={`flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  aria-expanded={toolsOpen}
+                  className={`flex items-center gap-1 px-3 h-16 text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer border-b-2 ${
                     isToolsActive || toolsOpen
-                      ? "bg-slate-800 text-slate-100 border border-slate-700"
-                      : "text-slate-400 hover:text-slate-100 hover:bg-slate-900"
+                      ? "text-slate-50 border-accent"
+                      : "text-slate-400 border-transparent hover:text-slate-100"
                   }`}
                 >
-                  <Wrench className="h-3.5 w-3.5" />
                   Tools &amp; Admin
-                  <ChevronDown className="h-3.5 w-3.5 opacity-70" />
+                  <ChevronDown className={`h-3.5 w-3.5 transition-transform ${toolsOpen ? "rotate-180" : ""}`} />
                 </button>
                 {toolsOpen && (
                   <>
-                    <div
-                      className="fixed inset-0 z-30"
-                      onClick={() => setToolsOpen(false)}
-                    />
-                    <div className="absolute left-0 top-full mt-2 w-56 rounded-xl border border-slate-800 bg-slate-950 p-1.5 shadow-2xl z-40">
+                    <div className="fixed inset-0 z-30" onClick={() => setToolsOpen(false)} />
+                    <div className="absolute left-0 top-full mt-1 w-60 rounded-xl border border-slate-800 bg-slate-950 p-1.5 shadow-2xl shadow-black/50 z-40">
                       {toolsNavItems.map((item) => {
                         const Icon = item.icon;
                         const active = pathname.startsWith(item.href);
@@ -209,7 +202,7 @@ export function Navbar() {
                             onClick={() => setToolsOpen(false)}
                             className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
                               active
-                                ? "bg-emerald-500/15 text-emerald-300"
+                                ? "bg-accent-soft text-accent"
                                 : "text-slate-300 hover:bg-slate-900 hover:text-white"
                             }`}
                           >
@@ -231,25 +224,22 @@ export function Navbar() {
               onClick={() => setMobileOpen((v) => !v)}
               className="lg:hidden p-2 rounded-md bg-slate-900 border border-slate-800 text-slate-300 cursor-pointer"
               aria-label="Toggle navigation menu"
+              aria-expanded={mobileOpen}
             >
-              {mobileOpen ? (
-                <X className="h-4 w-4" />
-              ) : (
-                <Menu className="h-4 w-4" />
-              )}
+              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
             {user ? (
               <div className="flex items-center gap-2">
-                <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs whitespace-nowrap">
-                  <UserCheck className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                <div className="hidden sm:flex items-center gap-2 pl-2.5 pr-1.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs whitespace-nowrap">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent shrink-0" aria-hidden />
                   <span className="text-slate-200 font-medium max-w-[130px] truncate">{user.name}</span>
-                  <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 uppercase text-[10px] font-semibold">
+                  <span className="rounded bg-slate-800 px-1.5 py-0.5 text-slate-400 uppercase text-[9.5px] font-semibold tracking-wider">
                     {user.role}
                   </span>
                 </div>
                 <button
                   onClick={handleLogout}
-                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 cursor-pointer"
+                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 cursor-pointer transition-colors"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                   Sign out
@@ -257,40 +247,36 @@ export function Navbar() {
               </div>
             ) : (
               <div className="flex items-center gap-2">
-                <span className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-medium">
-                  Guest Sandbox Mode
+                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-800 bg-slate-900 text-slate-400 text-xs font-medium">
+                  <span className="h-1.5 w-1.5 rounded-full bg-slate-500" aria-hidden />
+                  Guest sandbox
                 </span>
                 <button
                   onClick={() => setModalOpen(true)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer"
+                  className="btn btn-primary px-3 py-1.5 text-xs"
                 >
                   <LogIn className="h-3.5 w-3.5" />
-                  Sign In
+                  Sign in
                 </button>
               </div>
             )}
           </div>
         </div>
         {mobileOpen && (
-          <nav className="lg:hidden border-t border-slate-800 bg-slate-950 px-4 py-3 grid grid-cols-2 gap-2">
+          <nav className="lg:hidden border-t border-slate-800 bg-slate-950 px-4 py-3 grid grid-cols-2 gap-1.5" aria-label="Mobile">
             {navItems.map((item) => {
-              const Icon = item.icon;
-              const active =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
+              const active = isActive(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-md text-xs font-medium ${
+                  className={`flex items-center gap-2 px-3 py-2 rounded-md text-xs font-medium transition-colors ${
                     active
-                      ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
-                      : "text-slate-300 bg-slate-900/60"
+                      ? "bg-accent-soft text-accent border border-accent/25"
+                      : "text-slate-300 bg-slate-900/60 hover:bg-slate-900"
                   }`}
                 >
-                  <Icon className="h-4 w-4" />
                   {item.label}
                 </Link>
               );
@@ -300,30 +286,42 @@ export function Navbar() {
       </header>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-md rounded-xl border border-slate-800 bg-slate-900 p-6 shadow-2xl">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Join BreachLab"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setModalOpen(false);
+          }}
+        >
+          <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl shadow-black/60 animate-fade-up">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-semibold text-slate-100">
-                Join BreachLab
-              </h2>
+              <div>
+                <p className="eyebrow">Access</p>
+                <h2 className="text-lg font-bold text-slate-100">Join BreachLab</h2>
+              </div>
               <button
                 onClick={() => setModalOpen(false)}
-                className="text-slate-400 hover:text-slate-200 cursor-pointer"
+                aria-label="Close"
+                className="p-1.5 rounded-md text-slate-400 hover:text-slate-200 hover:bg-slate-800 cursor-pointer transition-colors"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4.5 w-4.5" />
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 mb-4 text-xs">
+            <div className="grid grid-cols-2 gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 mb-4 text-xs" role="tablist">
               <button
                 type="button"
+                role="tab"
+                aria-selected={authTab === "username"}
                 onClick={() => {
                   setAuthTab("username");
                   setError("");
                 }}
-                className={`py-1.5 rounded-md font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5 ${
+                className={`py-1.5 rounded-md font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5 transition-colors ${
                   authTab === "username"
-                    ? "bg-emerald-600 text-white"
+                    ? "bg-accent text-accent-ink"
                     : "text-slate-400 hover:text-slate-200"
                 }`}
               >
@@ -332,13 +330,15 @@ export function Navbar() {
               </button>
               <button
                 type="button"
+                role="tab"
+                aria-selected={authTab === "password"}
                 onClick={() => {
                   setAuthTab("password");
                   setError("");
                 }}
-                className={`py-1.5 rounded-md font-semibold cursor-pointer ${
+                className={`py-1.5 rounded-md font-semibold cursor-pointer transition-colors ${
                   authTab === "password"
-                    ? "bg-slate-800 text-white"
+                    ? "bg-accent text-accent-ink"
                     : "text-slate-400 hover:text-slate-200"
                 }`}
               >
@@ -348,79 +348,60 @@ export function Navbar() {
 
             {authTab === "username" ? (
               <form onSubmit={handleUsernameLogin} className="space-y-3">
-                <p className="text-xs text-slate-400">
-                  No password needed! Enter your name or nickname to join quizzes
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  No password needed. Enter your name or nickname to join quizzes
                   and track your score on the classroom leaderboard.
                 </p>
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">
-                    Username
-                  </label>
+                  <label className="block text-xs text-slate-400 mb-1">Username</label>
                   <input
                     type="text"
                     required
                     value={lanUsername}
                     onChange={(e) => setLanUsername(e.target.value)}
                     placeholder="e.g., Sam_Class10"
-                    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500"
+                    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-accent"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">
-                    Class / Team (Optional)
-                  </label>
+                  <label className="block text-xs text-slate-400 mb-1">Class / Team (optional)</label>
                   <input
                     type="text"
                     value={lanGroup}
                     onChange={(e) => setLanGroup(e.target.value)}
                     placeholder="e.g., Grade 10A or Security Team"
-                    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500"
+                    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-accent"
                   />
                 </div>
                 {error && <p className="text-xs text-rose-400">{error}</p>}
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold text-white cursor-pointer disabled:opacity-50"
-                >
+                <button type="submit" disabled={loading} className="btn btn-primary w-full py-2 disabled:opacity-50">
                   {loading ? "Joining..." : "Join Quiz & Simulator"}
                 </button>
               </form>
             ) : (
               <>
                 <div className="mb-5">
-                  <p className="text-xs text-slate-400 mb-2 font-medium uppercase tracking-wider">
-                    Quick Demo Accounts
+                  <p className="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-slate-500 mb-2">
+                    Demo accounts
                   </p>
                   <div className="grid grid-cols-3 gap-2">
-                    <button
-                      type="button"
-                      disabled={loading}
-                      onClick={() => handleLogin("admin@breachlab.local", "Admin123!")}
-                      className="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 font-medium cursor-pointer"
-                    >
-                      Org Admin
-                    </button>
-                    <button
-                      type="button"
-                      disabled={loading}
-                      onClick={() =>
-                        handleLogin("instructor@breachlab.local", "Instructor123!")
-                      }
-                      className="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 font-medium cursor-pointer"
-                    >
-                      Instructor
-                    </button>
-                    <button
-                      type="button"
-                      disabled={loading}
-                      onClick={() =>
-                        handleLogin("learner@breachlab.local", "Learner123!")
-                      }
-                      className="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 font-medium cursor-pointer"
-                    >
-                      Learner
-                    </button>
+                    {(
+                      [
+                        ["Org Admin", "admin@breachlab.local", "Admin123!"],
+                        ["Instructor", "instructor@breachlab.local", "Instructor123!"],
+                        ["Learner", "learner@breachlab.local", "Learner123!"],
+                      ] as const
+                    ).map(([label, mail, pass]) => (
+                      <button
+                        key={label}
+                        type="button"
+                        disabled={loading}
+                        onClick={() => handleLogin(mail, pass)}
+                        className="btn btn-ghost px-2.5 py-2 text-xs font-medium"
+                      >
+                        {label}
+                      </button>
+                    ))}
                   </div>
                 </div>
 
@@ -432,38 +413,30 @@ export function Navbar() {
                   className="space-y-3"
                 >
                   <div>
-                    <label className="block text-xs text-slate-400 mb-1">
-                      Email
-                    </label>
+                    <label className="block text-xs text-slate-400 mb-1">Email</label>
                     <input
                       type="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="admin@breachlab.local"
-                      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500"
+                      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-accent"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-slate-400 mb-1">
-                      Password
-                    </label>
+                    <label className="block text-xs text-slate-400 mb-1">Password</label>
                     <input
                       type="password"
                       required
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500"
+                      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-accent"
                     />
                   </div>
                   {error && <p className="text-xs text-rose-400">{error}</p>}
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold text-white cursor-pointer disabled:opacity-50"
-                  >
-                    {loading ? "Signing in..." : "Sign In"}
+                  <button type="submit" disabled={loading} className="btn btn-primary w-full py-2 disabled:opacity-50">
+                    {loading ? "Signing in..." : "Sign in"}
                   </button>
                 </form>
               </>

@@ -28,7 +28,7 @@ export function PacketInspectorDrawer({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center gap-2 px-3.5 py-2 text-[11px] font-mono font-bold text-cyan-200 hover:text-cyan-100 cursor-pointer"
+        className="w-full flex items-center gap-2 px-3.5 py-2 text-[11px] font-mono font-bold text-accent hover:text-slate-200 cursor-pointer"
         aria-expanded={open}
       >
         <Activity className="h-3.5 w-3.5" />
@@ -60,7 +60,7 @@ export function PacketInspectorDrawer({
                     key={s.id}
                     className={
                       isCurrent
-                        ? "bg-cyan-950/40 text-cyan-100 border-b border-slate-800/60"
+                        ? "bg-accent-soft text-slate-200 border-b border-slate-800/60"
                         : "text-slate-300 border-b border-slate-800/60"
                     }
                   >

@@ -64,7 +64,7 @@ export default function CertificatePage() {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent hover:bg-accent-strong text-xs font-semibold text-white cursor-pointer"
         >
           <Printer className="h-4 w-4" />
           Print / Save PDF

@@ -430,7 +430,7 @@ export default function SimulatorPage() {
                     </button>
                     <button
                       onClick={() => recordAction("marked_safe")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-strong text-xs font-semibold text-white cursor-pointer"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       Mark Safe
@@ -642,7 +642,7 @@ export default function SimulatorPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-xs font-semibold text-white cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-accent hover:bg-accent-strong text-xs font-semibold text-white cursor-pointer"
                 >
                   Sign In (Simulated)
                 </button>
@@ -777,7 +777,7 @@ function EmailViewer({
                 onMouseEnter={() => onHoverLink(lnk.href)}
                 onMouseLeave={() => onHoverLink(null)}
                 onClick={() => onClickLink(Boolean(lnk.isCredentialForm))}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-xs font-semibold text-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-accent hover:bg-accent-strong text-xs font-semibold text-white cursor-pointer"
               >
                 {lnk.label}
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -865,7 +865,7 @@ function ChatViewer({
         <div className="pt-2">
           <button
             onClick={onTriggerAction}
-            className="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-xs font-semibold text-white cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-accent hover:bg-accent-strong text-xs font-semibold text-white cursor-pointer"
           >
             {payload.promptActionLabel}
           </button>
@@ -912,7 +912,7 @@ function UrlViewer({
         {payload.hasCredentialForm && (
           <button
             onClick={onOpenCredentialPrompt}
-            className="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-xs font-semibold text-white cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-accent hover:bg-accent-strong text-xs font-semibold text-white cursor-pointer"
           >
             Proceed to Simulated Sign-In Form
           </button>

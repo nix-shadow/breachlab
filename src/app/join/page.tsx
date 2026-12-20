@@ -130,7 +130,7 @@ export default function LanJoinPage() {
               type="button"
               disabled={loading}
               onClick={() => void handleJoin("/simulator")}
-              className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-accent hover:bg-accent-strong text-xs font-semibold text-white cursor-pointer disabled:opacity-50"
             >
               <MailWarning className="h-4 w-4" />
               Enter Quiz Simulator

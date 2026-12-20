@@ -55,7 +55,7 @@ export function PacketJourney({
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-950/80 overflow-hidden h-full flex flex-col">
       <div className="flex flex-wrap items-center gap-2 px-3.5 py-2 border-b border-slate-800 bg-slate-900/70">
-        <Package className="h-3.5 w-3.5 text-cyan-300" />
+        <Package className="h-3.5 w-3.5 text-accent" />
         <span className="text-[11px] font-mono font-bold tracking-wider text-slate-200">
           {override ? `APP WALKTHROUGH — ${override.label}` : "PACKET JOURNEY — this phase, wire by wire"}
         </span>
@@ -84,7 +84,7 @@ export function PacketJourney({
               aria-pressed={mode === "normal"}
               onClick={() => { setMode("normal"); setIdx(0); }}
               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[10.5px] font-semibold cursor-pointer ${
-                mode === "normal" ? "bg-emerald-600 text-white" : "bg-slate-800 text-slate-300 hover:text-white"
+                mode === "normal" ? "bg-accent text-accent-ink" : "bg-slate-800 text-slate-300 hover:text-white"
               }`}
             >
               <ShieldCheck className="h-3 w-3" /> How it normally works
@@ -111,7 +111,7 @@ export function PacketJourney({
                   isActive
                     ? rowTone === "attack"
                       ? "bg-rose-600 text-white"
-                      : "bg-emerald-600 text-white"
+                      : "bg-accent text-accent-ink"
                     : "bg-slate-800 text-slate-400"
                 }`}
               >

@@ -64,7 +64,7 @@ export default function SettingsPage() {
     <div className="max-w-2xl mx-auto space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-50 flex items-center gap-2">
-          <ShieldCheck className="h-6 w-6 text-emerald-400" />
+          <ShieldCheck className="h-6 w-6 text-accent" />
           Safety Policies &amp; Delivery Guardrails
         </h1>
         <p className="text-sm text-slate-400">
@@ -145,7 +145,7 @@ export default function SettingsPage() {
         <button
           type="submit"
           disabled={role !== "admin"}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-xs font-semibold text-white cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent hover:bg-accent-strong disabled:opacity-40 text-xs font-semibold text-white cursor-pointer"
         >
           <Save className="h-4 w-4" />
           Save Safety Policy

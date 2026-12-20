@@ -613,7 +613,7 @@ export default function AttackLabPage() {
               setPlaying(false);
               setEnabledDefenses({});
             }}
-            className="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-xs font-medium text-cyan-300"
+            className="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-xs font-medium text-accent"
           >
             <option value="all">All Categories</option>
             {ATTACK_CATEGORIES.map((cat) => (
@@ -700,7 +700,7 @@ export default function AttackLabPage() {
                 }
                 setPlaying((p) => !p);
               }}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-accent hover:bg-accent-strong text-xs font-semibold text-accent-ink cursor-pointer"
             >
               {playing ? (
                 <>
@@ -749,7 +749,7 @@ export default function AttackLabPage() {
                 onClick={() => setSpeed(sp)}
                 className={`px-1.5 py-1 rounded cursor-pointer ${
                   speed === sp
-                    ? "bg-cyan-600 text-white"
+                    ? "bg-accent text-accent-ink"
                     : "bg-slate-950 text-slate-400 hover:text-slate-200"
                 }`}
               >
@@ -766,7 +766,7 @@ export default function AttackLabPage() {
               aria-pressed={viewMode === "architecture"}
               onClick={() => setViewMode("architecture")}
               className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-semibold cursor-pointer ${
-                viewMode === "architecture" ? "bg-cyan-600 text-white" : "bg-slate-800 hover:bg-slate-700 text-slate-300"
+                viewMode === "architecture" ? "bg-accent text-accent-ink" : "bg-slate-800 hover:bg-slate-700 text-slate-300"
               }`}
               title="Living architecture: user, servers, attacker machines"
             >
@@ -777,7 +777,7 @@ export default function AttackLabPage() {
               aria-pressed={viewMode === "flow"}
               onClick={() => setViewMode("flow")}
               className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-semibold cursor-pointer ${
-                viewMode === "flow" ? "bg-cyan-600 text-white" : "bg-slate-800 hover:bg-slate-700 text-slate-300"
+                viewMode === "flow" ? "bg-accent text-accent-ink" : "bg-slate-800 hover:bg-slate-700 text-slate-300"
               }`}
               title="Classic linear attack-flow diagram"
             >
@@ -790,7 +790,7 @@ export default function AttackLabPage() {
               aria-pressed={audience === "simple"}
               onClick={() => setAudience("simple")}
               className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-semibold cursor-pointer ${
-                audience === "simple" ? "bg-emerald-600 text-white" : "bg-slate-800 hover:bg-slate-700 text-slate-300"
+                audience === "simple" ? "bg-accent text-accent-ink" : "bg-slate-800 hover:bg-slate-700 text-slate-300"
               }`}
               title="Simple mode: plain language, captions and glossary first"
             >
@@ -801,7 +801,7 @@ export default function AttackLabPage() {
               aria-pressed={audience === "expert"}
               onClick={() => setAudience("expert")}
               className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-semibold cursor-pointer ${
-                audience === "expert" ? "bg-violet-600 text-white" : "bg-slate-800 hover:bg-slate-700 text-slate-300"
+                audience === "expert" ? "bg-accent text-accent-ink" : "bg-slate-800 hover:bg-slate-700 text-slate-300"
               }`}
               title="Expert mode: terminal, packet inspector and SOC console"
             >
@@ -836,8 +836,8 @@ export default function AttackLabPage() {
             onClick={toggleNarration}
             className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-medium cursor-pointer border ${
               narrationOn
-                ? "bg-cyan-600 border-cyan-500 text-white"
-                : "bg-slate-950 border-slate-700 text-slate-300 hover:border-cyan-500/60"
+                ? "bg-accent border-accent text-accent-ink"
+                : "bg-slate-950 border-slate-700 text-slate-300 hover:border-accent/60"
             }`}
             title="Live continuous narration synced with Play & Wave Mode"
           >
@@ -869,7 +869,7 @@ export default function AttackLabPage() {
           <div className="flex items-center gap-3 font-mono text-slate-200">
             <span className="text-emerald-300 font-semibold">{waveXp} XP</span>
             <span>Streak: {streak}</span>
-            <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-cyan-300">
+            <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-accent">
               {getDefenderRank(waveXp)}
             </span>
             <button
@@ -919,7 +919,7 @@ export default function AttackLabPage() {
                     key={tid}
                     type="button"
                     onClick={() => setGlossaryTermId(tid)}
-                    className="rounded-full border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-semibold text-cyan-100 hover:bg-cyan-500/25 cursor-pointer"
+                    className="rounded-full border border-accent/40 bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-slate-200 hover:bg-accent/20 cursor-pointer"
                   >
                     {term.label}
                   </button>
@@ -1146,12 +1146,12 @@ export default function AttackLabPage() {
                     isBlocked
                       ? "border-emerald-500/70 bg-emerald-950/30"
                       : isActive
-                        ? "border-cyan-500/70 bg-slate-900"
+                        ? "border-accent/70 bg-slate-900"
                         : "border-slate-800 bg-slate-900/40 hover:bg-slate-900"
                   }`}
                 >
                   <div className="flex items-center justify-between text-[10px] font-mono mb-0.5">
-                    <span className="text-cyan-300">{s.protocol}</span>
+                    <span className="text-accent">{s.protocol}</span>
                     <span className="text-slate-500">
                       {isBlocked
                         ? "BLOCKED"
@@ -1178,7 +1178,7 @@ export default function AttackLabPage() {
                 onClick={() => setInspectorTab("packet")}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer ${
                   inspectorTab === "packet"
-                    ? "bg-cyan-600 text-white"
+                    ? "bg-accent text-accent-ink"
                     : "text-slate-400 hover:text-slate-200"
                 }`}
               >
@@ -1190,7 +1190,7 @@ export default function AttackLabPage() {
                 onClick={() => setInspectorTab("guide")}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer ${
                   inspectorTab === "guide"
-                    ? "bg-violet-600 text-white"
+                    ? "bg-accent text-accent-ink"
                     : "text-slate-400 hover:text-slate-200"
                 }`}
               >
@@ -1202,7 +1202,7 @@ export default function AttackLabPage() {
                 onClick={() => setInspectorTab("compare")}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer ${
                   inspectorTab === "compare"
-                    ? "bg-emerald-600 text-white"
+                    ? "bg-accent text-accent-ink"
                     : "text-slate-400 hover:text-slate-200"
                 }`}
               >
@@ -1247,7 +1247,7 @@ export default function AttackLabPage() {
                 )}
 
                 <div className="flex flex-wrap gap-2 text-[11px] font-mono">
-                  <span className="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-cyan-300">
+                  <span className="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-accent">
                     SRC: {tel.src}
                   </span>
                   <span className="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-300">
@@ -1281,13 +1281,13 @@ export default function AttackLabPage() {
                   Inspect payload contents (X-Ray)
                 </button>
 
-                <div className="rounded-lg border border-cyan-500/30 bg-cyan-950/20 px-3 py-2.5 text-xs text-cyan-100">
-                  <strong className="text-cyan-300">How to Stop It:</strong>{" "}
+                <div className="rounded-lg border border-accent/30 bg-accent-soft px-3 py-2.5 text-xs text-slate-200">
+                  <strong className="text-accent">How to Stop It:</strong>{" "}
                   {activeStep.howToPrevent}
                 </div>
 
-                <div className="rounded-lg border border-violet-500/30 bg-violet-950/20 px-3 py-2.5 text-xs text-violet-100">
-                  <strong className="text-violet-300">Earliest Realistic Detection ({activeMeta.tactic}):</strong>{" "}
+                <div className="rounded-lg border border-slate-700 bg-slate-900/60 px-3 py-2.5 text-xs text-slate-300">
+                  <strong className="text-slate-200">Earliest Realistic Detection ({activeMeta.tactic}):</strong>{" "}
                   {activeMeta.detectionOpportunity}
                 </div>
               </>
@@ -1296,7 +1296,7 @@ export default function AttackLabPage() {
             {inspectorTab === "guide" && chain.guide && (
               <div className="space-y-3 text-xs">
                 <div className="rounded-lg border border-slate-800 bg-slate-950/70 p-3 space-y-1">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-violet-400 font-semibold">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-accent font-semibold">
                     How This Attack Works
                   </span>
                   <p className="text-slate-200 leading-relaxed">
@@ -1311,7 +1311,7 @@ export default function AttackLabPage() {
                   {chain.guide.types.map((t) => (
                     <span
                       key={t}
-                      className="px-2 py-0.5 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-200 text-[11px]"
+                      className="px-2 py-0.5 rounded-full border border-accent/30 bg-accent-soft text-accent text-[11px]"
                     >
                       {t}
                     </span>
@@ -1447,9 +1447,9 @@ export default function AttackLabPage() {
             onClick={() => setGlossaryTermId(null)}
             className="absolute inset-0 bg-black/60 cursor-pointer"
           />
-          <div className="relative w-full max-w-md rounded-2xl border border-cyan-500/40 bg-slate-950 p-5 space-y-2.5 shadow-2xl animate-fade-up">
+          <div className="relative w-full max-w-md rounded-2xl border border-accent/40 bg-slate-950 p-5 space-y-2.5 shadow-2xl animate-fade-up">
             <div className="flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-cyan-300" />
+              <BookOpen className="h-4 w-4 text-accent" />
               <h3 className="text-sm font-bold text-slate-50">{GLOSSARY[glossaryTermId].label}</h3>
               <button
                 type="button"
@@ -1460,7 +1460,7 @@ export default function AttackLabPage() {
                 <X className="h-3.5 w-3.5" />
               </button>
             </div>
-            <p className="text-[13px] font-medium text-cyan-100 leading-relaxed">{GLOSSARY[glossaryTermId].short}</p>
+            <p className="text-[13px] font-medium text-slate-200 leading-relaxed">{GLOSSARY[glossaryTermId].short}</p>
             <p className="text-[12px] text-slate-400 leading-relaxed">{GLOSSARY[glossaryTermId].detail}</p>
           </div>
         </div>
@@ -1478,7 +1478,7 @@ export default function AttackLabPage() {
                   ? "border-amber-500/50 bg-amber-950/95 text-amber-100"
                   : t.kind === "error"
                     ? "border-rose-500/50 bg-rose-950/95 text-rose-100"
-                    : "border-cyan-500/50 bg-cyan-950/95 text-cyan-100"
+                    : "border-accent/50 bg-accent-soft text-slate-200"
             }`}
           >
             <p className="text-[11.5px] font-bold">{t.title}</p>

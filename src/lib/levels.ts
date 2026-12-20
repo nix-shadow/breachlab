@@ -39,10 +39,10 @@ export const LEVELS: LevelDefinition[] = [
     description:
       "Friendly online safety habits: keeping secrets private, spotting fake game-coin offers, and asking a trusted adult.",
     frameworkRef: "Google Be Internet Awesome • CISA K–5",
-    badgeClass: "bg-sky-500/15 text-sky-300 border-sky-500/30",
-    borderClass: "border-sky-500/40 hover:border-sky-400",
-    accentTextClass: "text-sky-300",
-    dotClass: "bg-sky-400",
+    badgeClass: "bg-white/5 text-slate-300 border-slate-700",
+    borderClass: "border-slate-700 hover:border-slate-500",
+    accentTextClass: "text-slate-300",
+    dotClass: "bg-slate-500",
     xpPerCorrect: 50,
   },
   {
@@ -55,10 +55,10 @@ export const LEVELS: LevelDefinition[] = [
     description:
       "Spotting gaming & social media DM scams, fake giveaways, weak passwords, and suspicious short links.",
     frameworkRef: "CYBER.org Middle School • Safety Literacy",
-    badgeClass: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-    borderClass: "border-emerald-500/40 hover:border-emerald-400",
-    accentTextClass: "text-emerald-300",
-    dotClass: "bg-emerald-400",
+    badgeClass: "bg-accent/10 text-accent border-accent/25",
+    borderClass: "border-accent/25 hover:border-accent/50",
+    accentTextClass: "text-accent",
+    dotClass: "bg-accent/60",
     xpPerCorrect: 100,
   },
   {
@@ -71,10 +71,10 @@ export const LEVELS: LevelDefinition[] = [
     description:
       "Spoofed sender domains, macro attachments, QR-code quishing, SMS/chat MFA pretexts, and urgency traps.",
     frameworkRef: "CYBER.org High School • Pre-Workforce",
-    badgeClass: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-    borderClass: "border-amber-500/40 hover:border-amber-400",
-    accentTextClass: "text-amber-300",
-    dotClass: "bg-amber-400",
+    badgeClass: "bg-accent/15 text-accent border-accent/35",
+    borderClass: "border-accent/35 hover:border-accent/60",
+    accentTextClass: "text-accent",
+    dotClass: "bg-accent/75",
     xpPerCorrect: 175,
   },
   {
@@ -87,10 +87,10 @@ export const LEVELS: LevelDefinition[] = [
     description:
       "SPF/DKIM/DMARC alignment analysis, executive BEC impersonation, IDN homoglyphs, and passkey defense.",
     frameworkRef: "NIST CSF • University / Corporate",
-    badgeClass: "bg-orange-500/15 text-orange-300 border-orange-500/30",
-    borderClass: "border-orange-500/40 hover:border-orange-400",
-    accentTextClass: "text-orange-300",
-    dotClass: "bg-orange-400",
+    badgeClass: "bg-accent/25 text-accent-strong border-accent/50",
+    borderClass: "border-accent/50 hover:border-accent/70",
+    accentTextClass: "text-accent-strong",
+    dotClass: "bg-accent",
     xpPerCorrect: 250,
   },
   {
@@ -103,10 +103,10 @@ export const LEVELS: LevelDefinition[] = [
     description:
       "OAuth illicit consent grants, AiTM proxy phishing, valid-TLS lookalikes, and supply-chain CI/CD compromises.",
     frameworkRef: "NICE Framework • Red-Team Research",
-    badgeClass: "bg-rose-500/15 text-rose-300 border-rose-500/30",
-    borderClass: "border-rose-500/40 hover:border-rose-400",
-    accentTextClass: "text-rose-300",
-    dotClass: "bg-rose-400",
+    badgeClass: "bg-accent text-accent-ink border-accent",
+    borderClass: "border-accent hover:border-accent-strong",
+    accentTextClass: "text-accent-strong",
+    dotClass: "bg-accent-strong",
     xpPerCorrect: 400,
   },
 ];

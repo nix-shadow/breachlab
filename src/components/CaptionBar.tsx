@@ -22,8 +22,8 @@ export function CaptionBar({
   const body = (
     <>
       <div className="flex items-center gap-2 min-w-0">
-        <Captions className="h-4 w-4 text-cyan-300 shrink-0" />
-        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-300 shrink-0">
+        <Captions className="h-4 w-4 text-accent shrink-0" />
+        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-accent shrink-0">
           {meta.tactic}
         </span>
         <span className="text-sm font-bold text-slate-50 truncate">{title}</span>
@@ -39,14 +39,14 @@ export function CaptionBar({
   if (fixed) {
     return (
       <div className="fixed bottom-0 inset-x-0 z-40 px-4 pb-3 pointer-events-none">
-        <div className="mx-auto max-w-4xl rounded-2xl border border-cyan-500/40 bg-slate-950/95 shadow-2xl px-5 py-3.5 space-y-1 animate-fade-up">
+        <div className="mx-auto max-w-4xl rounded-2xl border border-accent/40 bg-slate-950/95 shadow-2xl px-5 py-3.5 space-y-1 animate-fade-up">
           {body}
         </div>
       </div>
     );
   }
   return (
-    <div className="rounded-xl border border-cyan-500/30 bg-cyan-950/15 px-4 py-3 space-y-1 animate-fade-up">
+    <div className="rounded-xl border border-accent/30 bg-accent-soft/50 px-4 py-3 space-y-1 animate-fade-up">
       {body}
     </div>
   );

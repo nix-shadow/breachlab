@@ -1,8 +1,38 @@
 @import "tailwindcss";
 
+/*
+ * BreachLab design tokens — "Range Ink"
+ * One accent (signal orange) for interaction. Rose/emerald/amber are reserved
+ * for meaning: attack, defense, caution. The slate scale is retinted to a
+ * single warm neutral family so every existing utility class lands in-palette.
+ */
+@theme {
+  --color-slate-950: #0b0b0c;
+  --color-slate-900: #131314;
+  --color-slate-800: #26262a;
+  --color-slate-700: #35353a;
+  --color-slate-600: #4a4a50;
+  --color-slate-500: #74736c;
+  --color-slate-400: #9e9d96;
+  --color-slate-300: #c4c2ba;
+  --color-slate-200: #dddbd3;
+  --color-slate-100: #edece6;
+  --color-slate-50: #faf8f2;
+
+  --color-accent: #e8824e;
+  --color-accent-strong: #f09763;
+  --color-accent-soft: #2a1a10;
+  --color-accent-ink: #1a0f08;
+
+  --radius-card: 12px;
+  --radius-chip: 4px;
+}
+
 :root {
-  --background: #020617;
-  --foreground: #f1f5f9;
+  --background: #0b0b0c;
+  --foreground: #edece6;
+  --accent: #e8824e;
+  --line: #26262a;
 }
 
 @theme inline {
@@ -12,52 +42,148 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
 }
 
+/* Fine grain to break digital flatness (pointer-events none, 3% opacity). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: rgba(232, 130, 78, 0.35);
+  color: #faf8f2;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/*
+ * Shared component classes.
+ * panel: primary surface   chip: small tag   btn: base action
+ * eyebrow: small label (accent) — use sparingly, not on every block.
+ */
+@layer components {
+  .panel {
+    background: color-mix(in srgb, var(--color-slate-900) 88%, transparent);
+    border: 1px solid var(--color-slate-800);
+    border-radius: var(--radius-card);
+  }
+
+  .panel-quiet {
+    background: color-mix(in srgb, var(--color-slate-900) 55%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-slate-800) 70%, transparent);
+    border-radius: var(--radius-card);
+  }
+
+  .eyebrow {
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: var(--radius-chip);
+    border: 1px solid var(--color-slate-700);
+    background: color-mix(in srgb, var(--color-slate-900) 80%, transparent);
+    padding: 0.15rem 0.45rem;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--color-slate-300);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: 8px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 200ms ease, transform 120ms ease, border-color 200ms ease;
+    border: 1px solid transparent;
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.99);
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  .btn-primary:hover {
+    background: var(--color-accent-strong);
+  }
+  .btn-ghost {
+    background: transparent;
+    border-color: var(--color-slate-700);
+    color: var(--color-slate-200);
+  }
+  .btn-ghost:hover {
+    background: var(--color-slate-800);
+  }
+  .btn-danger {
+    background: #be123c;
+    color: #fff;
+  }
+  .btn-danger:hover {
+    background: #e11d48;
+  }
+}
+
+/* ---- Motion (existing) ---- */
 @keyframes packet-dash {
-  from {
-    stroke-dashoffset: 32;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
+  from { stroke-dashoffset: 32; }
+  to { stroke-dashoffset: 0; }
 }
 
 @keyframes shield-pulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  50% {
-    transform: scale(1.12);
-    opacity: 1;
-  }
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.12); opacity: 1; }
 }
 
 @keyframes breach-flash {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0);
-  }
-  50% {
-    box-shadow: 0 0 28px 6px rgba(244, 63, 94, 0.45);
-  }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+  50% { box-shadow: 0 0 28px 6px rgba(244, 63, 94, 0.45); }
 }
 
-.animate-packet-dash {
-  animation: packet-dash 1.1s linear infinite;
-}
-
-.animate-shield-pulse {
-  animation: shield-pulse 1.8s ease-in-out infinite;
-}
-
-.animate-breach-flash {
-  animation: breach-flash 1s ease-in-out 2;
-}
+.animate-packet-dash { animation: packet-dash 1.1s linear infinite; }
+.animate-shield-pulse { animation: shield-pulse 1.8s ease-in-out infinite; }
+.animate-breach-flash { animation: breach-flash 1s ease-in-out 2; }
 
 @keyframes phone-buzz {
   0%, 86%, 100% { transform: translateX(0) rotate(0deg); }
@@ -68,22 +194,8 @@ body {
   96% { transform: translateX(-1px); }
 }
 
-.animate-phone-buzz {
-  animation: phone-buzz 1.6s ease-in-out infinite;
-}
+.animate-phone-buzz { animation: phone-buzz 1.6s ease-in-out infinite; }
 
-@keyframes component-pulse {
-  0%, 100% { transform: scale(1); opacity: 0.55; }
-  50% { transform: scale(1.18); opacity: 1; }
-}
-
-.animate-component-pulse {
-  animation: component-pulse 0.9s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-/* Phase D: printing a campaign asset prints only the asset card. */
 /* Phase F: entrance animations (opacity/transform on HTML elements only). */
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(10px); }
@@ -110,14 +222,21 @@ body {
 .animate-drawer-in { animation: drawer-in 0.25s ease-out both; }
 .animate-toast-in { animation: toast-in 0.25s ease-out both; }
 
+@keyframes component-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+
+.animate-component-pulse {
+  animation: component-pulse 0.9s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Phase D: printing a campaign asset prints only the asset card. */
 @media print {
-  body * {
-    visibility: hidden;
-  }
-  .print-asset,
-  .print-asset * {
-    visibility: visible;
-  }
+  body * { visibility: hidden; }
+  .print-asset, .print-asset * { visibility: visible; }
   .print-asset {
     position: absolute;
     left: 24px;
@@ -136,4 +255,5 @@ body {
   .animate-toast-in {
     animation: none;
   }
+  html { scroll-behavior: auto; }
 }

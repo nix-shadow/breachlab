@@ -132,9 +132,24 @@ export function routeWire(
     offset += sign * 22;
     c = { x: mx + nx * offset, y: my + ny * offset };
   }
+  // Choose the label point along the curve furthest from every machine so the
+  // wire label never sits on top of a node.
+  let mid = quadPoint(p0, c, p1, 0.5);
+  let best = -1;
+  for (let t = 0.2; t <= 0.8; t += 0.05) {
+    const q = quadPoint(p0, c, p1, t);
+    const clearance = others.reduce(
+      (min, o) => Math.min(min, Math.hypot(q.x - o.x, q.y - o.y)),
+      Number.POSITIVE_INFINITY
+    );
+    if (clearance > best) {
+      best = clearance;
+      mid = q;
+    }
+  }
   return {
     d: `M ${p0.x} ${p0.y} Q ${c.x} ${c.y} ${p1.x} ${p1.y}`,
-    mid: quadPoint(p0, c, p1, 0.5),
+    mid,
   };
 }
 

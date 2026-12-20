@@ -262,7 +262,7 @@ function TrainingPlayerInner({
                 <div className="pt-4 border-t border-slate-800 flex justify-end">
                   <button
                     onClick={() => markCompleted(active.id, 100)}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent hover:bg-accent-strong text-xs font-semibold text-white cursor-pointer"
                   >
                     <CheckCircle2 className="h-4 w-4" />
                     {active.completed ? "Completed" : "Mark Lesson Complete"}
@@ -344,7 +344,7 @@ function TrainingPlayerInner({
                       className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold text-white ${
                         quizSubmitted
                           ? "bg-emerald-700/70 cursor-not-allowed opacity-90"
-                          : "bg-emerald-600 hover:bg-emerald-500 cursor-pointer"
+                          : "bg-accent hover:bg-accent-strong cursor-pointer"
                       }`}
                     >
                       {quizSubmitted ? (
