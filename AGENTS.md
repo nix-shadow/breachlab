@@ -15,3 +15,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Project-Specific Rules (SentinelSim)
+
+1. **Always Create an Implementation Plan First**: Before editing or creating source files for any new feature or change, always create an implementation plan detailing the approach and the exact list of files that will be created or modified, and wait for user approval before executing.
+2. **Always Run a Browser Test After Implementing**: After finishing any implementation and passing lint/type-check/build, always run a live browser test against the running dev server (`http://localhost:3000`) to verify rendering, interactions, and zero console errors.
+3. **Local LAN / Same-Network Quiz Mode**: Quizzes and simulations must work online locally on the same LAN (participants connect via the host's IP address, e.g., `http://<HOST_IP>:3000`) and support simple, effective **username-only login** so classroom/team participants can join and be tracked without passwords.
+4. **Thorough, In-Depth Research**: When researching competitors, frameworks, or open-source repositories, perform comprehensive, multi-angle research (not just a quick 2–3 minute pass) before proposing architectural changes.
