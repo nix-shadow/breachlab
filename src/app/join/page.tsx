@@ -50,7 +50,7 @@ export default function LanJoinPage() {
       return;
     }
     setSelectedLevel(level);
-    window.dispatchEvent(new Event("sentinel-auth-changed"));
+    window.dispatchEvent(new Event("breachlab-auth-changed"));
     router.push(target);
   }
 

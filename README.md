@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BreachLab
 
-## Getting Started
+Cybersecurity awareness & attack simulation platform for classrooms and organizations.
+Watch real attack kill-chains unfold packet by packet, practice in a safe phishing
+sandbox, and run awareness campaigns over your LAN.
 
-First, run the development server:
+- **Attack Lab** — 12 MITRE ATT&CK-mapped kill-chains (phishing email, AiTM proxy,
+  OAuth consent grant, macro ransomware, MFA fatigue, ARP/MITM, evil-twin Wi-Fi,
+  SQL injection, stored XSS, USB drop, kids game-coin scam, short-link scam),
+  each expanded into realistic phases from reconnaissance and resource development
+  through persistence, C2, and impact. Victim decision gates, defense shields,
+  a SOC detection console, and a Payload X-Ray let you pause on any packet and
+  explain exactly what the attacker sent and what the victim sees.
+- **Living Architecture** — user device, network, and attacker/server machines
+  with recognizable icons, direction-correct labeled packets, and a benign
+  "how this app normally works" walkthrough so the attack is understandable in
+  context.
+- **Simulator** — email, chat, and URL scenarios with header inspection
+  (SPF/DKIM/DMARC), metadata-only credential capture (never stores passwords),
+  voice narration, and hands-free commands.
+- **Training** — multi-tier awareness programs from Class 1–5 through Master's level,
+  with quizzes and progress tracking.
+- **Analytics** — detection accuracy, risky clicks, response time, XP, and
+  classroom leaderboards.
+- **Campaigns** — tracked QR/USB/email lures with printable assets and deep links
+  into the exact lab phase the learner should debrief on.
+- **LAN classroom mode** — participants join over the local network with a
+  username only (no password), e.g. `http://<HOST_IP>:3000`.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run dev:lan    # also reachable from other machines on your LAN
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The SQLite database (`local.db`) is created and seeded automatically on first run.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Demo accounts: `admin@breachlab.local` / `Admin123!`,
+`instructor@breachlab.local` / `Instructor123!`,
+`learner@breachlab.local` / `Learner123!`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Stack
 
-## Learn More
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Drizzle ORM +
+LibSQL/SQLite · jose (sessions) · zod · lucide-react · qrcode.
 
-To learn more about Next.js, take a look at the following resources:
+## Safety
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All scenarios are simulated. Credential forms record metadata only (which fields
+were touched), never the values typed. External link targets are rendered as
+inert text inside the trainer.

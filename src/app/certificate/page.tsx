@@ -74,7 +74,7 @@ export default function CertificatePage() {
       <div className="rounded-2xl border-2 border-emerald-500/40 bg-slate-900 p-8 sm:p-12 text-center space-y-6 shadow-2xl print:border-emerald-700 print:bg-white print:text-slate-900">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono uppercase tracking-wider print:text-emerald-800">
           <ShieldCheck className="h-4 w-4" />
-          SentinelSim Verified Readiness
+          BreachLab Verified Readiness
         </div>
 
         <div className="space-y-2">
@@ -92,7 +92,7 @@ export default function CertificatePage() {
         <p className="text-sm text-slate-300 max-w-xl mx-auto leading-relaxed print:text-slate-700">
           has completed interactive cybersecurity awareness simulations,
           real-world attack kill-chain analysis, and defensive readiness
-          exercises on SentinelSim.
+          exercises on BreachLab.
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">

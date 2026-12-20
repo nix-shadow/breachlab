@@ -12,12 +12,12 @@ export interface SessionPayload {
   department: string;
 }
 
-const SESSION_COOKIE = "sentinel_session";
-const GUEST_COOKIE = "sentinel_guest_id";
+const SESSION_COOKIE = "breachlab_session";
+const GUEST_COOKIE = "breachlab_guest_id";
 
 function getSecretKey(): Uint8Array {
   const secret =
-    process.env.AUTH_SECRET || "sentinel-local-dev-secret-change-in-prod-32b";
+    process.env.AUTH_SECRET || "breachlab-local-dev-secret-change-in-prod-32b";
   return new TextEncoder().encode(secret);
 }
 

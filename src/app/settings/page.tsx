@@ -25,8 +25,8 @@ export default function SettingsPage() {
       });
     };
     syncAll();
-    window.addEventListener("sentinel-auth-changed", syncAll);
-    return () => window.removeEventListener("sentinel-auth-changed", syncAll);
+    window.addEventListener("breachlab-auth-changed", syncAll);
+    return () => window.removeEventListener("breachlab-auth-changed", syncAll);
   }, []);
 
   async function handleSave(e: React.FormEvent) {

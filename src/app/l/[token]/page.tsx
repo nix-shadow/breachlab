@@ -72,7 +72,7 @@ function SafeLandingInner({ params }: { params: Promise<{ token: string }> }) {
       <div className="max-w-md mx-auto rounded-xl border border-slate-800 bg-slate-900 p-8 text-center space-y-3">
         <p className="text-slate-200 font-semibold">Invalid Simulation Link</p>
         <Link href="/" className="text-emerald-400 text-xs underline">
-          Return to SentinelSim
+          Return to BreachLab
         </Link>
       </div>
     );

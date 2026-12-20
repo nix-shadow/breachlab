@@ -16,7 +16,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-## Project-Specific Rules (SentinelSim)
+## Project-Specific Rules (BreachLab)
 
 1. **Always Create an Implementation Plan First**: Before editing or creating source files for any new feature or change, always create an implementation plan detailing the approach and the exact list of files that will be created or modified, and wait for user approval before executing.
 2. **Always Run a Browser Test After Implementing**: After finishing any implementation and passing lint/type-check/build, always run a live browser test against the running dev server (`http://localhost:3000`) to verify rendering, interactions, and zero console errors.

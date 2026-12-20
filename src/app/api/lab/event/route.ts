@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
         payloadJson: JSON.stringify({
           displayUrl: "lab://cyber-range",
           actualUrl: `lab://${parsed.data.chainId}`,
-          sslIssuer: "SentinelSim Range",
+          sslIssuer: "BreachLab Range",
           pageTitle: parsed.data.chainTitle,
           hasCredentialForm: false,
           bodySummary: "Recorded from Attack Lab Defense Wave Mode.",

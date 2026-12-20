@@ -16,7 +16,7 @@ interface LevelContextValue {
   setSelectedLevel: (level: LevelFilter) => void;
 }
 
-const STORAGE_KEY = "sentinel_selected_level";
+const STORAGE_KEY = "breachlab_selected_level";
 
 const LevelContext = createContext<LevelContextValue>({
   selectedLevel: "all",

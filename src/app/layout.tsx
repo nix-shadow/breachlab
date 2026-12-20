@@ -5,7 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { LevelProvider } from "@/components/LevelContext";
 
 export const metadata: Metadata = {
-  title: "SentinelSim — Cybersecurity Awareness & Simulation Platform",
+  title: "BreachLab — Cybersecurity Awareness & Simulation Platform",
   description:
     "Multi-level phishing & social engineering simulator (Class 1–5 to Master's), voice narration & commands, training CMS, and analytics.",
 };

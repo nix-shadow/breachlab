@@ -44,8 +44,8 @@ export default function CmsPage() {
         });
     };
     syncAuth();
-    window.addEventListener("sentinel-auth-changed", syncAuth);
-    return () => window.removeEventListener("sentinel-auth-changed", syncAuth);
+    window.addEventListener("breachlab-auth-changed", syncAuth);
+    return () => window.removeEventListener("breachlab-auth-changed", syncAuth);
   }, []);
 
   if (loading) {

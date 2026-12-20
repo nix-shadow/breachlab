@@ -56,10 +56,10 @@ export function Navbar() {
         });
     };
     syncMe();
-    window.addEventListener("sentinel-auth-changed", syncMe);
+    window.addEventListener("breachlab-auth-changed", syncMe);
     return () => {
       active = false;
-      window.removeEventListener("sentinel-auth-changed", syncMe);
+      window.removeEventListener("breachlab-auth-changed", syncMe);
     };
   }, []);
 
@@ -80,7 +80,7 @@ export function Navbar() {
     const data = await res.json();
     setUser(data.user);
     setModalOpen(false);
-    window.dispatchEvent(new Event("sentinel-auth-changed"));
+    window.dispatchEvent(new Event("breachlab-auth-changed"));
     router.refresh();
   }
 
@@ -107,14 +107,14 @@ export function Navbar() {
     setLanUsername("");
     setLanGroup("");
     setModalOpen(false);
-    window.dispatchEvent(new Event("sentinel-auth-changed"));
+    window.dispatchEvent(new Event("breachlab-auth-changed"));
     router.refresh();
   }
 
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
     setUser(null);
-    window.dispatchEvent(new Event("sentinel-auth-changed"));
+    window.dispatchEvent(new Event("breachlab-auth-changed"));
     router.refresh();
   }
 
@@ -152,7 +152,7 @@ export function Navbar() {
               <span className="h-8 w-8 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
                 <ShieldAlert className="h-4 w-4" />
               </span>
-              <span>SentinelSim</span>
+              <span>BreachLab</span>
             </Link>
 
             <nav className="hidden lg:flex items-center gap-1">
@@ -304,7 +304,7 @@ export function Navbar() {
           <div className="w-full max-w-md rounded-xl border border-slate-800 bg-slate-900 p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-semibold text-slate-100">
-                Join SentinelSim
+                Join BreachLab
               </h2>
               <button
                 onClick={() => setModalOpen(false)}
@@ -396,7 +396,7 @@ export function Navbar() {
                     <button
                       type="button"
                       disabled={loading}
-                      onClick={() => handleLogin("admin@sentinel.local", "Admin123!")}
+                      onClick={() => handleLogin("admin@breachlab.local", "Admin123!")}
                       className="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 font-medium cursor-pointer"
                     >
                       Org Admin
@@ -405,7 +405,7 @@ export function Navbar() {
                       type="button"
                       disabled={loading}
                       onClick={() =>
-                        handleLogin("instructor@sentinel.local", "Instructor123!")
+                        handleLogin("instructor@breachlab.local", "Instructor123!")
                       }
                       className="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 font-medium cursor-pointer"
                     >
@@ -415,7 +415,7 @@ export function Navbar() {
                       type="button"
                       disabled={loading}
                       onClick={() =>
-                        handleLogin("learner@sentinel.local", "Learner123!")
+                        handleLogin("learner@breachlab.local", "Learner123!")
                       }
                       className="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 font-medium cursor-pointer"
                     >
@@ -440,7 +440,7 @@ export function Navbar() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="admin@sentinel.local"
+                      placeholder="admin@breachlab.local"
                       className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500"
                     />
                   </div>

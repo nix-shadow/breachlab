@@ -37,7 +37,7 @@ export function ensureSeeded(): Promise<void> {
       await db.insert(users).values([
         {
           id: "usr_admin",
-          email: "admin@sentinel.local",
+          email: "admin@breachlab.local",
           name: "Alex Mercer (Org Admin)",
           passwordHash: hashPassword("Admin123!"),
           role: "admin",
@@ -46,7 +46,7 @@ export function ensureSeeded(): Promise<void> {
         },
         {
           id: "usr_instructor",
-          email: "instructor@sentinel.local",
+          email: "instructor@breachlab.local",
           name: "Maya Lin (Red Team / Instructor)",
           passwordHash: hashPassword("Instructor123!"),
           role: "instructor",
@@ -55,7 +55,7 @@ export function ensureSeeded(): Promise<void> {
         },
         {
           id: "usr_learner",
-          email: "learner@sentinel.local",
+          email: "learner@breachlab.local",
           name: "Jordan Patel (Learner)",
           passwordHash: hashPassword("Learner123!"),
           role: "learner",
@@ -74,7 +74,7 @@ export function ensureSeeded(): Promise<void> {
         id: "default",
         metadataOnlyCredentials: true,
         allowCustomSmtp: false,
-        allowedDomainsJson: JSON.stringify(["sentinel.local", "example.com"]),
+        allowedDomainsJson: JSON.stringify(["breachlab.local", "example.com"]),
         updatedAt: now,
       });
     }

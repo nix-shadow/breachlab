@@ -79,8 +79,8 @@ export default function CampaignsPage() {
         });
     };
     syncAuth();
-    window.addEventListener("sentinel-auth-changed", syncAuth);
-    return () => window.removeEventListener("sentinel-auth-changed", syncAuth);
+    window.addEventListener("breachlab-auth-changed", syncAuth);
+    return () => window.removeEventListener("breachlab-auth-changed", syncAuth);
   }, []);
 
   if (loading) {
@@ -359,7 +359,7 @@ export default function CampaignsPage() {
                       </div>
                       <p className="font-mono text-[9px] text-slate-500 break-all">{assetUrl}</p>
                       <p className="rounded bg-amber-400 px-2 py-1 text-[9.5px] font-bold uppercase tracking-wide">
-                        SentinelSim training asset • metadata-only tracking • ends …{asset.token.slice(-6)}
+                        BreachLab training asset • metadata-only tracking • ends …{asset.token.slice(-6)}
                       </p>
                     </div>
                   ) : asset.channel === "usb" ? (
@@ -373,7 +373,7 @@ export default function CampaignsPage() {
                       <div className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2">
                         <p className="font-mono text-[10px] text-slate-400 break-all">Tracking: {assetUrl}</p>
                         <p className="text-[9.5px] font-bold uppercase tracking-wide text-amber-300 pt-1">
-                          SentinelSim training asset — instructors: log every found drive, never plug into production machines
+                          BreachLab training asset — instructors: log every found drive, never plug into production machines
                         </p>
                       </div>
                     </div>
@@ -383,7 +383,7 @@ export default function CampaignsPage() {
                       <p><span className="text-slate-500">Subject:</span> {c.name}</p>
                       <p><span className="text-slate-500">Link:</span> {assetUrl}</p>
                       <p className="pt-2 font-sans text-[11px] text-slate-600">
-                        Action required within 24 hours. (SentinelSim training message — metadata-only tracking, token …{asset.token.slice(-6)})
+                        Action required within 24 hours. (BreachLab training message — metadata-only tracking, token …{asset.token.slice(-6)})
                       </p>
                     </div>
                   )}

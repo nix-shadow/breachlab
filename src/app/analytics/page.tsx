@@ -76,8 +76,8 @@ export default function AnalyticsPage() {
       });
     };
     loadAll();
-    window.addEventListener("sentinel-auth-changed", loadAll);
-    return () => window.removeEventListener("sentinel-auth-changed", loadAll);
+    window.addEventListener("breachlab-auth-changed", loadAll);
+    return () => window.removeEventListener("breachlab-auth-changed", loadAll);
   }, []);
 
   if (loading || !data) {
@@ -108,13 +108,13 @@ export default function AnalyticsPage() {
           `"${ev.scenarioTitle.replace(/"/g, '""')}",${ev.channel},"${ev.actor}",${ev.action},${ev.isCorrect ?? ""},${ev.responseTimeMs ?? ""},${ev.createdAt}`
       )
       .join("\n");
-    downloadFile(header + rows, "sentinelsim-analytics.csv", "text/csv");
+    downloadFile(header + rows, "breachlab-analytics.csv", "text/csv");
   }
 
   function exportJson() {
     downloadFile(
       JSON.stringify(data, null, 2),
-      "sentinelsim-analytics.json",
+      "breachlab-analytics.json",
       "application/json"
     );
   }
